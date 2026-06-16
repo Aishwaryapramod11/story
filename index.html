@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Silly Story Generator - Story Lab</title>
+
+    <!-- Preconnect and Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Decorative background elements -->
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <main class="app-container">
+      <header class="app-header">
+        <h1 class="gradient-title"><span class="emoji">🧪</span> Story Lab</h1>
+        <p class="subtitle">Generate silly, randomized stories in our storytelling laboratory</p>
+      </header>
+
+      <section class="glass-card config-card">
+        <!-- Custom Name Input -->
+        <div class="input-group">
+          <label for="customname" class="input-label">Enter Custom Name</label>
+          <div class="input-wrapper">
+            <input id="customname" type="text" placeholder="e.g. Bob, Alice, Thor" autocomplete="off" />
+            <button id="surprise-name-btn" class="icon-btn" title="Surprise Name">🎲</button>
+          </div>
+        </div>
+
+        <!-- Unit Mode Selection (Pill Style Toggle) -->
+        <div class="input-group">
+          <label class="input-label">Select Regional Units</label>
+          <div class="toggle-pill-container">
+            <input type="radio" id="us" name="ukus" value="us" checked />
+            <label for="us" class="toggle-pill-label">
+              <span class="pill-title">US Units</span>
+              <span class="pill-desc">Fahrenheit & Pounds</span>
+            </label>
+
+            <input type="radio" id="uk" name="ukus" value="uk" />
+            <label for="uk" class="toggle-pill-label">
+              <span class="pill-title">UK Units</span>
+              <span class="pill-desc">Centigrade & Stone</span>
+            </label>
+
+            <div class="toggle-slider"></div>
+          </div>
+        </div>
+
+        <!-- Action Button -->
+        <div class="action-wrapper">
+          <button class="btn btn-primary randomize-btn randomize">
+            <span>Generate Random Story</span>
+            <span class="btn-sparkle">✨</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Story Output Panel -->
+      <section class="glass-card story-card hidden" id="story-panel">
+        <div class="story-header">
+          <span class="card-tag">Generated Story</span>
+          <div class="story-actions">
+            <button id="copy-btn" class="btn btn-secondary btn-sm">
+              <span class="btn-icon">📋</span> <span id="copy-text">Copy</span>
+            </button>
+            <button id="clear-btn" class="btn btn-secondary btn-sm">
+              <span class="btn-icon">🔄</span> <span>Reset</span>
+            </button>
+          </div>
+        </div>
+        <div class="story-content-wrapper">
+          <p class="story" id="story-display"></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Project JavaScript logic -->
+    <script src="main.js"></script>
+  </body>
+</html>
